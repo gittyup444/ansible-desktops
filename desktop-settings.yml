@@ -318,3 +318,11 @@
         - { key: "/org/cinnamon/settings-daemon/plugins/color/night-light-schedule-to", value: "6.0" }
         - { key: "/org/cinnamon/settings-daemon/plugins/color/night-light-temperature", value: "uint32 2700" }
 
+    - name: Install VSCodium client extensions
+      ansible.builtin.command:
+        cmd: flatpak run com.vscodium.codium --install-extension {{ item }}
+      loop:
+        - jeanp413.open-remote-ssh
+        - mechatroner.rainbow-csv
+      register: codium_ext_install
+      changed_when: "'was successfully installed' in codium_ext_install.stdout"
