@@ -13,6 +13,15 @@
         update_cache: yes
         cache_valid_time: 86400
 
+    - name: Remove unused apt packages
+      ansible.builtin.apt:
+        autoremove: true
+        purge: true
+
+    - name: Clear obsolete packages from the apt cache
+      ansible.builtin.apt:
+        autoclean: true
+
     - name: Ensure required dependencies for .deb files are installed
       ansible.builtin.apt:
         name: gdebi-core
@@ -99,6 +108,11 @@
       ansible.builtin.command: flatpak update --noninteractive
       register: flatpak_update_output
       changed_when: "'app/' in flatpak_update_output.stdout"
+
+    - name: Remove unused Flatpak runtimes
+      ansible.builtin.command: flatpak uninstall --unused --noninteractive
+      register: flatpak_cleanup
+      changed_when: "'Nothing unused' not in flatpak_cleanup.stdout"
 
     #### OS FILES ####
 
